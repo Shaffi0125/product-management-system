@@ -1,0 +1,13 @@
+# Sensitive database configuration
+hibernate.cfg.xml
+
+# Maven build output
+target/
+
+# Eclipse IDE files
+.project
+.classpath
+.settings/
+
+# Compiled Java files
+*.class

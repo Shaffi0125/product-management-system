@@ -1,0 +1,23 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+        
+    <bean id="sessionFactory" class="org.springframework.orm.hibernate5.LocalSessionFactoryBean">
+	  <property name="configLocation" value="classpath:hibernate.cfg.xml"/>
+	  <property name="annotatedClasses">
+	    <list>
+	      <value>com.example.Product_management_system.model.Product</value>
+	    </list>
+	  </property>
+	</bean>
+    
+    <bean id="productDAO" class="com.example.Product_management_system.dao.ProductDAOImpl">
+    	<constructor-arg ref="sessionFactory"/>
+    </bean>
+    
+    <bean id="productService" class="com.example.Product_management_system.service.ProductServiceImpl">
+    	<constructor-arg ref="productDAO"/>
+    </bean>
+        
+</beans>
